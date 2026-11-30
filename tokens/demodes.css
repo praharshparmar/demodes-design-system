@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════
+   DEMODES DESIGN SYSTEM — Tokens
+   Demodes — The Sofology · Gujarat, India
+   Palette: Letterhead White (current standard)
+
+   The teak-and-cream palette is retired. Do not use
+   brown or teak anywhere.
+   ═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300&display=swap');
+
+:root {
+  /* — Brand identity (logo and letterhead rules only) — */
+  --brand-yellow:   #FFDD22;  /* dm square, thin letterhead rules. Never as text on light backgrounds */
+  --brand-charcoal: #5B5C5B;  /* logo stroke */
+  --brand-white:    #FFFFFF;
+
+  /* — Letterhead White palette — */
+  --bg:              #FFFFFF;  /* white page, dominant */
+  --surface:         #f7f7f7;  /* cards, row hover */
+  --surface-deep:    #ececec;  /* pressed states */
+  --accent-light:    #575757;  /* charcoal: micro-labels, table headers */
+  --accent:          #3a3532;  /* numerals, links, active */
+  --accent-dark:     #1c1814;  /* hover, emphasis */
+  --text:            #1c1814;  /* headings, body */
+  --muted:           #6f6f6f;  /* captions, secondary copy */
+  --rule:            #e5e5e5;  /* hairline dividers */
+  --img-placeholder: #f7f7f7;  /* flat light hero until photography is supplied */
+  --overlay:         rgba(28, 24, 20, 0.45);
+
+  /* — Semantic aliases — */
+  --color-page-bg:   var(--bg);
+  --color-surface:   var(--surface);
+  --color-heading:   var(--text);
+  --color-body:      var(--text);
+  --color-caption:   var(--muted);
+  --color-label:     var(--accent-light);
+  --color-cta:       var(--accent);
+  --color-cta-hover: var(--accent-dark);
+  --color-rule:      var(--rule);
+
+  /* — Typography — */
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --font-body:    'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --font-label:   'Poppins', system-ui, sans-serif; /* micro-labels only, weight 300 */
+
+  --text-hero:    clamp(56px, 6vw, 96px);
+  --text-display: clamp(40px, 4.5vw, 72px);
+  --text-body:    clamp(15px, 1.1vw, 18px);
+  --text-micro:   11px;
+
+  --leading-display: 1.05;
+  --leading-body:    1.8;
+
+  --tracking-label: 0.26em;
+  --tracking-th:    0.18em;
+  --tracking-tag:   0.12em;
+  --tracking-nav:   0.12em;
+
+  /* — Layout — */
+  --section-pad-y: 120px;
+  --max-width:     1440px;
+  --content-width: 1200px;
+  --nav-height:    56px;
+
+  /* — Shape — */
+  --radius:     0;
+  --nav-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* — Base — */
+html { background: var(--bg); color: var(--text); }
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: var(--leading-display);
+  color: var(--color-heading);
+}
+* { border-radius: 0; }
+
+/* — Micro-labels (the only place a sans is allowed) — */
+.label, th, .tag, .chip, .id {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+.label      { letter-spacing: var(--tracking-label); }
+th          { letter-spacing: var(--tracking-th); }
+.tag, .chip { letter-spacing: var(--tracking-tag); }
+
+/* — Letterhead rules — */
+.rule-brand { border: 0; border-top: 2px solid var(--brand-yellow); }
+.rule       { border: 0; border-top: 1px solid var(--rule); }
