@@ -19,6 +19,8 @@ The teak-and-cream palette is retired. Don't use brown or teak anywhere. Tokens 
 
 Brand Yellow `#FFDD22` appears only in the dm square and as thin letterhead rules (under the brand bar, above the footer, under the hero). Never use yellow text on a light background. Logo Charcoal `#5B5C5B` is the logo stroke colour.
 
+Apps also have a dark theme and status colours (late, due soon, done); see [`app-ui.md`](app-ui.md). Offer lists use one client-approved red for the offer price; see [`documents-and-print.md`](documents-and-print.md).
+
 **Check:** after producing a visual, render it and scan for stray brown (hue 12–48°, saturation > 0.28, value 60–215). The target is zero, apart from anti-aliasing on soft-black text.
 
 ## Typography
@@ -27,8 +29,22 @@ Brand Yellow `#FFDD22` appears only in the dm square and as thin letterhead rule
 - Micro-labels (`.label`, `th`, `.tag`, `.chip`, `.id`, stat captions): Poppins 300, uppercase. Tracking: `.label` 0.26em, `th` 0.18em, `.tag`/`.chip` 0.12em.
 - Never set a heading or body copy in the sans.
 - One italic word per headline.
-- Hero `clamp(56px, 6vw, 96px)`; section display `clamp(40px, 4.5vw, 72px)`; body `clamp(15px, 1.1vw, 18px)` at weight 300.
-- Line-height 1.8 for body, 1.05 for display.
+- On app working screens, Poppins is the body type and IBM Plex Mono is used for figures (see [`app-ui.md`](app-ui.md)).
+
+| Token | Size | Use |
+|---|---|---|
+| `--text-hero` | `clamp(56px, 6vw, 96px)` | Hero headline |
+| `--text-display` | `clamp(40px, 4.5vw, 72px)` | Section display |
+| `--text-title` | `clamp(28px, 3vw, 48px)` | Page and case titles |
+| `--text-subtitle` | `clamp(20px, 2vw, 32px)` | Sub-headers |
+| `--text-lead` | `clamp(16px, 1.4vw, 22px)` | Lead paragraph |
+| `--text-body` | `clamp(15px, 1.1vw, 18px)` | Body copy, weight 300 |
+| `--text-small` | 14px | Captions |
+| `--text-nav` | 13px | Navigation |
+| `--text-micro` | 11px | Uppercase micro-labels |
+
+- Line-height 1.02 for hero, 1.05 for display, 1.8 for body, 1.5 for captions.
+- Spacing scale: 8, 16, 32, 64, 120, 180 and 240px (`--space-xs` to `--space-3xl`).
 
 ## Spacing and shape
 

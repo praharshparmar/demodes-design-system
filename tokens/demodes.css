@@ -5,17 +5,26 @@
 
    The teak-and-cream palette is retired. Do not use
    brown or teak anywhere.
+
+   Sources merged here (latest of each):
+   - demodes-design skill: Letterhead White palette, logo colours
+   - Claude Design "Demodes Design System" (5 Oct 2026): full type,
+     spacing and motion scale (its teak colours are NOT carried)
+   - Demodes ERP styles.css (Nov 2026): dark theme, status colours,
+     working-screen and figure fonts
    ═══════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
+/* ── BRAND IDENTITY (logo and letterhead rules only) ── */
 :root {
-  /* — Brand identity (logo and letterhead rules only) — */
   --brand-yellow:   #FFDD22;  /* dm square, thin letterhead rules. Never as text on light backgrounds */
   --brand-charcoal: #5B5C5B;  /* logo stroke */
   --brand-white:    #FFFFFF;
+}
 
-  /* — Letterhead White palette — */
+/* ── LETTERHEAD WHITE PALETTE (light, default) ─────── */
+:root {
   --bg:              #FFFFFF;  /* white page, dominant */
   --surface:         #f7f7f7;  /* cards, row hover */
   --surface-deep:    #ececec;  /* pressed states */
@@ -27,8 +36,39 @@
   --rule:            #e5e5e5;  /* hairline dividers */
   --img-placeholder: #f7f7f7;  /* flat light hero until photography is supplied */
   --overlay:         rgba(28, 24, 20, 0.45);
+  --focus:           #1c1814;
 
-  /* — Semantic aliases — */
+  /* Status (working screens). Always pair with a text label */
+  --status-late: #b42318;
+  --status-soon: #a15c07;
+  --status-done: #1f7a3d;
+
+  /* Client-approved exception: offer price on offer lists only */
+  --offer-red:   #C8102E;
+
+  color-scheme: light;
+}
+
+/* ── DARK THEME (apps only; print is always white) ──── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141210; --surface: #1c1916; --surface-deep: #24211d;
+    --text: #f2efe9; --accent-dark: #f2efe9; --accent: #d9d4cc; --accent-light: #a39e96;
+    --muted: #a39e96; --rule: #2e2a26; --img-placeholder: #1c1916; --focus: #f2efe9;
+    --status-late: #f97066; --status-soon: #fdb022; --status-done: #47cd89;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141210; --surface: #1c1916; --surface-deep: #24211d;
+  --text: #f2efe9; --accent-dark: #f2efe9; --accent: #d9d4cc; --accent-light: #a39e96;
+  --muted: #a39e96; --rule: #2e2a26; --img-placeholder: #1c1916; --focus: #f2efe9;
+  --status-late: #f97066; --status-soon: #fdb022; --status-done: #47cd89;
+  color-scheme: dark;
+}
+
+/* ── SEMANTIC ALIASES ─────────────────────────────── */
+:root {
   --color-page-bg:   var(--bg);
   --color-surface:   var(--surface);
   --color-heading:   var(--text);
@@ -38,56 +78,102 @@
   --color-cta:       var(--accent);
   --color-cta-hover: var(--accent-dark);
   --color-rule:      var(--rule);
-
-  /* — Typography — */
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
-  --font-body:    'Cormorant', 'Cormorant Garamond', Georgia, serif;
-  --font-label:   'Poppins', system-ui, sans-serif; /* micro-labels only, weight 300 */
-
-  --text-hero:    clamp(56px, 6vw, 96px);
-  --text-display: clamp(40px, 4.5vw, 72px);
-  --text-body:    clamp(15px, 1.1vw, 18px);
-  --text-micro:   11px;
-
-  --leading-display: 1.05;
-  --leading-body:    1.8;
-
-  --tracking-label: 0.26em;
-  --tracking-th:    0.18em;
-  --tracking-tag:   0.12em;
-  --tracking-nav:   0.12em;
-
-  /* — Layout — */
-  --section-pad-y: 120px;
-  --max-width:     1440px;
-  --content-width: 1200px;
-  --nav-height:    56px;
-
-  /* — Shape — */
-  --radius:     0;
-  --nav-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
 }
 
-/* — Base — */
-html { background: var(--bg); color: var(--text); }
+/* ── TYPOGRAPHY ───────────────────────────────────── */
+:root {
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;   /* headings, client documents */
+  --font-body:    'Cormorant', 'Cormorant Garamond', Georgia, serif;   /* website and client body copy */
+  --font-label:   'Poppins', system-ui, sans-serif;                    /* micro-labels; body on app working screens */
+  --font-figure:  'IBM Plex Mono', ui-monospace, Menlo, monospace;     /* money and quantities in apps */
+
+  --text-hero:     clamp(56px, 6vw, 96px);
+  --text-display:  clamp(40px, 4.5vw, 72px);
+  --text-title:    clamp(28px, 3vw, 48px);
+  --text-subtitle: clamp(20px, 2vw, 32px);
+  --text-lead:     clamp(16px, 1.4vw, 22px);
+  --text-body:     clamp(15px, 1.1vw, 18px);
+  --text-small:    14px;
+  --text-nav:      13px;
+  --text-micro:    11px;
+
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+
+  --leading-hero:    1.02;
+  --leading-display: 1.05;
+  --leading-body:    1.8;
+  --leading-caption: 1.5;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.26em;  /* .label */
+  --tracking-th:    0.18em;  /* table headers */
+  --tracking-tag:   0.12em;  /* .tag, .chip */
+  --tracking-nav:   0.12em;
+}
+
+/* ── SPACING AND LAYOUT ───────────────────────────── */
+:root {
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  32px;
+  --space-lg:  64px;
+  --space-xl:  120px;
+  --space-2xl: 180px;
+  --space-3xl: 240px;
+
+  --max-width:     1440px;
+  --content-width: 1200px;
+  --column-gutter: 40px;
+  --section-pad-v: var(--space-xl);
+  --section-pad-h: clamp(24px, 5vw, 80px);
+  --nav-height:    56px;
+  --breakpoint-mobile: 900px; /* reference only: nav collapses, grids go single column */
+}
+
+/* ── SHAPE ────────────────────────────────────────── */
+:root {
+  --radius:      0;
+  --border-rule: 1px solid var(--rule);
+  --rule-brand:  2px solid var(--brand-yellow);
+  --shadow-nav:  0 1px 0 rgba(0, 0, 0, 0.06);
+  --shadow-none: none;
+}
+
+/* ── MOTION ───────────────────────────────────────── */
+:root {
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 600ms;
+}
+
+/* ── BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html { background: var(--bg); color: var(--text); font-variant-numeric: lining-nums; }
 body {
+  margin: 0;
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: var(--weight-light);
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: var(--leading-display);
-  color: var(--color-heading);
-}
-* { border-radius: 0; }
 
-/* — Micro-labels (the only place a sans is allowed) — */
+h1, .h1 { font: var(--weight-light) var(--text-hero)/var(--leading-hero) var(--font-display); letter-spacing: var(--tracking-tight); color: var(--color-heading); }
+h2, .h2 { font: var(--weight-light) var(--text-display)/var(--leading-display) var(--font-display); color: var(--color-heading); }
+h3, .h3 { font: var(--weight-light) var(--text-title)/var(--leading-display) var(--font-display); color: var(--color-heading); }
+h4, .h4 { font: var(--weight-regular) var(--text-subtitle)/var(--leading-caption) var(--font-display); color: var(--color-heading); }
+em, .em-italic { font-style: italic; font-weight: var(--weight-light); } /* one italic word per headline */
+
+.lead    { font: var(--weight-light) var(--text-lead)/1.6 var(--font-body); color: var(--text); }
+.caption { font: var(--weight-light) var(--text-small)/var(--leading-caption) var(--font-body); color: var(--color-caption); }
+.figure  { font-family: var(--font-figure); font-variant-numeric: tabular-nums lining-nums; }
+
+/* Micro-labels: the only place the sans appears on brand pages */
 .label, th, .tag, .chip, .id {
   font-family: var(--font-label);
-  font-weight: 300;
+  font-weight: var(--weight-light);
   font-size: var(--text-micro);
   text-transform: uppercase;
   color: var(--color-label);
@@ -96,6 +182,28 @@ h1, h2, h3 {
 th          { letter-spacing: var(--tracking-th); }
 .tag, .chip { letter-spacing: var(--tracking-tag); }
 
-/* — Letterhead rules — */
-.rule-brand { border: 0; border-top: 2px solid var(--brand-yellow); }
-.rule       { border: 0; border-top: 1px solid var(--rule); }
+.nav-link {
+  font-family: var(--font-label);
+  font-weight: var(--weight-light);
+  font-size: var(--text-nav);
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Letterhead rules */
+.rule-brand { border: 0; border-top: var(--rule-brand); margin: 0; }
+.rule       { border: 0; border-top: var(--border-rule); margin: 0; }
+
+/* App working screens: Poppins body for dense tables and phones */
+.app { font-family: var(--font-label); font-weight: var(--weight-regular); font-size: 15px; line-height: 1.5; }
+
+/* ── MOTION HELPERS ───────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.fade-in   { animation: fadeUp 0.8s var(--ease-out) both; }
+.fade-in-1 { animation-delay: 0.1s; }
+.fade-in-2 { animation-delay: 0.2s; }
+.fade-in-3 { animation-delay: 0.35s; }
+.fade-in-4 { animation-delay: 0.5s; }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
